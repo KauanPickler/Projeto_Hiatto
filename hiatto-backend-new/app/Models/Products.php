@@ -15,18 +15,28 @@ class Products extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'codigo',
-        'name',
-        'brand',
-        'weight',
-        'unitOfMeasurement',
-        'taxOrigin',
-        'derivations',
-        'categories',
-        'ncm',
-        'cest',
-        'TaxSituation',
-        'stores',
-        'releaseDate',
+        'code',                // codigo
+        'name',                // nome
+        'brand',               // marca
+        'weight',              // peso
+        'unit',                // unidadeMedida
+        'derivation',          // derivacao
+        'categories',          // categorias
+        'ncm',                 // ncm
+        'ncm_description',     // descricao_ncm
+        'cest',                // cest
+        'cest_description',    // descricao_cest
+        'fiscal_origin',       // origem_fiscal
+        'pis',                 // pis
+        'pis_description',     // descricao_pis
+        'cofins',              // cofins
+        'cofins_description',  // descricao_cofins
+        'gender',              // genero
+        'collections',         // colecoes
+        'bundles',             // combos
+        'supplier_code',       // codigo_fornecedor
+        'notes',               // observacoes
     ];
+   
+    
 }

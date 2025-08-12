@@ -17,6 +17,9 @@ return [
     'token'    => env('MAGAZORD_TOKEN'),
     'password' => env('MAGAZORD_PASSWORD'),
     'base_url' => env('MAGAZORD_BASE_URL_V2'),
+    'base_url_1' => env('MAGAZORD_BASE_URL_V1'),
+    'user_h2k' => env('H2K_LOGIN_USER'), 
+    'password_h2k' => env('H2K_LOGIN_PASSWORD'),   
 ],
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),

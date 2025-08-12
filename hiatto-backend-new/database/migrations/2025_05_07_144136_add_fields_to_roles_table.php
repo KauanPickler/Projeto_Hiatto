@@ -6,22 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::table('roles', function (Blueprint $table): void {
-            $table->after('guard_name', function (Blueprint $table): void {
-            });
+            $table->string('label')->nullable()->after('guard_name');
+            $table->string('description')->nullable()->after('label');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        
+        Schema::table('roles', function (Blueprint $table): void {
+            $table->dropColumn(['label', 'description']);
+        });
     }
 };

@@ -64,6 +64,37 @@ class ImportPermissions extends Command
             ],
 
             [
+                'group'       => 'orders',
+                'group_label' => 'Pedidos',
+                'permissions' => [
+                    [
+                        'name'  => 'create',
+                        'label' => 'Criar pedidos',
+                    ],
+
+                    [
+                        'name'  => 'update',
+                        'label' => 'Atualizar pedidos',
+                    ],
+
+                    [
+                        'name'  => 'delete',
+                        'label' => 'Excluir pedidos',
+                    ],
+
+                    [
+                        'name'  => 'view',
+                        'label' => 'Visualizar pedidos',
+                    ],
+
+                    [
+                        'name'  => 'view_any',
+                        'label' => 'Visualizar todos os pedidos',
+                    ],
+                ],
+            ],
+
+            [
                 'group'       => 'users',
                 'group_label' => 'Usuários',
                 'permissions' => [
@@ -121,6 +152,96 @@ class ImportPermissions extends Command
                     [
                         'name'  => 'view_any',
                         'label' => 'Visualizar todos os Produtos',
+                    ],
+                ],
+            ],
+            [
+                'group'       => 'movimentations',
+                'group_label' => 'Movimentações',
+                'permissions' => [
+                    [
+                        'name'  => 'create',
+                        'label' => 'Criar Movimentação',
+                    ],
+
+                    [
+                        'name'  => 'update',
+                        'label' => 'Atualizar Movimentação',
+                    ],
+
+                    [
+                        'name'  => 'delete',
+                        'label' => 'Excluir Movimentação',
+                    ],
+
+                    [
+                        'name'  => 'view',
+                        'label' => 'Visualizar Movimentação',
+                    ],
+
+                    [
+                        'name'  => 'view_any',
+                        'label' => 'Visualizar todos as Movimentação',
+                    ],
+                ],
+            ],
+            [
+                'group'       => 'derivations',
+                'group_label' => 'Derivações',
+                'permissions' => [
+                    [
+                        'name'  => 'create',
+                        'label' => 'Criar Derivação',
+                    ],
+
+                    [
+                        'name'  => 'update',
+                        'label' => 'Atualizar Derivação',
+                    ],
+
+                    [
+                        'name'  => 'delete',
+                        'label' => 'Excluir Derivação',
+                    ],
+
+                    [
+                        'name'  => 'view',
+                        'label' => 'Visualizar Derivação',
+                    ],
+
+                    [
+                        'name'  => 'view_any',
+                        'label' => 'Visualizar todos as Derivações',
+                    ],
+                ],
+            ],
+            [
+                'group'       => 'prices',
+                'group_label' => 'Preços',
+                'permissions' => [
+                    [
+                        'name'  => 'create',
+                        'label' => 'Criar Preço',
+                    ],
+
+                    [
+                        'name'  => 'update',
+                        'label' => 'Atualizar Preço',
+                    ],
+
+                    [
+                        'name'  => 'delete',
+                        'label' => 'Excluir Preço',
+                    ],
+
+                    [
+                        'name'  => 'view',
+                        'label' => 'Visualizar Preço',
+                    ],
+
+                    [
+                        'name'  => 'view_any',
+                        'label' => 'Visualizar todos os Preços',
                     ],
                 ],
             ],

@@ -2,19 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Spatie\Permission\Models\Permission;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
     public function index()
     {
-        
         $user = User::all();
-
         return response()->json([
             'message' => 'Usuario Listados com Sucesso',
             'Users' => $user,
@@ -23,25 +23,34 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        
         try {
+            $validated = $request->validate([
+                'name' => 'required|string|max:191',
+                'email' => 'required|email|unique:users',
+                'password' => 'required|string|min:6',
+                'profile' => 'required|string|exists:roles,name'
+            ]);
+    
             $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'password' => bcrypt($request->password),
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => bcrypt($validated['password']),
+                'perfil' => $validated['profile'],
             ]);
-
+    
+            $user->assignRole($validated['profile']);
+    
             return response()->json([
-                'message' => 'Usuario Cadastrado com Sucesso',
-                'Dados do Usuario' => $user,
-            ]);
+                'message' => 'Usuário cadastrado com sucesso',
+                'user' => $user->load('roles'),
+            ], 201);
+    
         } catch (\Exception $e) {
             return response()->json([
-                'message' => 'Erro ao cadastrar usuario',
+                'message' => 'Erro ao cadastrar usuário',
                 'error' => $e->getMessage(),
-            ]);
+            ], 500);
         }
-
     }
 
     public function login(Request $request)
@@ -59,31 +68,48 @@ class UserController extends Controller
         }
     }
 
-    public function update(Request $request, User $user)
-    {
-        try {
+    public function update(Request $request, $id)
+{
+    Log::debug('Dados recebidos no update:', $request->all());
+    
+    try {
+        $user = User::findOrFail($id);
+        
+        $validated = $request->validate([
+            'name' => 'required|string|max:191',
+            'email' => 'required|email|unique:users,email,'.$user->id,
+            'password' => 'nullable|string|min:6|max:191',
+            'profile' => 'required|string|exists:roles,name'
+        ]);
 
-            $user->update([
-                'name' => $request->name,
-                'email' => $request->email,
-                'password' => bcrypt($request->password),
-            ]);
+        $updateData = [
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+        ];
 
-            return response()->json([
-                'message' => 'Usuario Atualizado com Sucesso',
-                'Dados do Usuario' => $user,
-                'Dados Atualizados' => $request->all(),
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'message' => 'Erro ao atualizar usuario',
-                'error' => $e->getMessage(),
-            ]);
-
+        if (!empty($validated['password'])) {
+            $updateData['password'] = bcrypt($validated['password']);
         }
 
-    }
+        $user->update($updateData);
 
+        $role = Role::where('name', $validated['profile'])->firstOrFail();
+        
+        $user->syncRoles([$role->name]);
+
+        return response()->json([
+            'message' => 'Usuário atualizado com sucesso',
+            'user' => $user->load('roles'),
+        ], 200);
+
+    } catch (\Exception $e) {
+        Log::error('Erro ao atualizar usuário: '.$e->getMessage());
+        return response()->json([
+            'message' => 'Erro ao atualizar usuário',
+            'error' => $e->getMessage(),
+        ], 500);
+    }
+}
     public function grantPermission(Request $request, User $user)
     {
         try {
@@ -111,6 +137,22 @@ class UserController extends Controller
             ]);
         }
 
+    }
+
+    public function destroy($id)
+    {
+        $user = User::find($id);
+
+        if (!$user) {
+            return response()->json(['error' => 'Usuário não encontrado.'], 404);
+        }
+
+        try {
+            $user->delete();
+            return response()->json(['message' => 'Usuário deletado com sucesso.'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Erro ao deletar usuário.'], 500);
+        }
     }
 
     public function logout(User $user)

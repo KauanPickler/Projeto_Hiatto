@@ -21,11 +21,13 @@ class AdminCommand extends Command
      *
      * @var string
      */
+
     protected $description = 'Command description';
 
     /**
      * Execute the console command.
      */
+
     public function handle()
     {
         $admin = Role::firstOrCreate([
@@ -36,12 +38,14 @@ class AdminCommand extends Command
         $admin->syncPermissions($allpermission);
 
         $user = User::create([
-            'name' => 'kauan',
-            'email' => 'kauan',
-            'password' => bcrypt('kauan')
+            'name' => 'h2k',
+            'email' => config('services.magazord.user_h2k'),
+            'password' => config('services.magazord.password_h2k'),
+            'perfil' => 'admin',
+            'status' => 'published',
         ]);
-
-        $token = $user->createToken('token-user')->plainTextToken;
+        $user->assignRole($admin);
+        $token = $user->createToken('token')->plainTextToken;
         $this->info($token);
     }
 }

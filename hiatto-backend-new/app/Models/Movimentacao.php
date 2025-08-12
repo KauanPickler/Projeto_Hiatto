@@ -9,17 +9,18 @@ use Spatie\Permission\Traits\HasRoles;
 
 class Movimentacao extends Model
 {
-    protected $table = 'movimentacao'; 
+    protected $table = 'movements'; 
     use HasApiTokens, HasFactory, HasRoles;
-    public $timestamps = false;
+    
 
     protected $fillable = [
-        'codigo_produto',
-        'name',
-        'tipo_movimentacao',
-        'nota_fiscal',
-        'observacao',
-        'data_criacao',
-        'data_atualizacao',
+        'shipment_code',           // codigo_romaneio
+        'product_code',            // codigo_produto
+        'name',                    // nome
+        'movement_type',           // tipo_movimentacao
+        'invoice',                 // nota_fiscal
+        'observation',             // observacao
+        'created_at',              // data_criacao
+        'updated_at',              // data_atualizacao
     ];
 }

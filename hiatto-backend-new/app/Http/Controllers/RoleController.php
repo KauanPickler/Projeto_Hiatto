@@ -12,41 +12,53 @@ class RoleController extends Controller
   
     public function index()
     {
-        
-        $user = User::all();
-
+        $roles = Role::with('permissions')->get();
+    
         return response()->json([
-            'message' => 'Usuario Listados com Sucesso',
-            'Users' => $user,
+            'message' => 'Perfis e permissões listados com sucesso',
+            'roles' => $roles,
         ]);
     }
-
+    
     public function store(Request $request)
     {
-        
         try {
-            $validate = $request->validate([
-                'name' => 'required|string|unique:roles,name',
+            $validated = $request->validate([
+                'name' => 'required|string|max:30|unique:roles,name',
+                'permissions' => 'required|array',
+                'permissions.*' => 'exists:permissions,id'
             ]);
+    
             $role = Role::create([
-                'name' => $request->name,
-                'guard_name' => 'sanctum',
+                'name' => $validated['name'],
+                'guard_name' => 'web',
             ]);
-            $permission = Permission::whereIn('id',$request->permissions)->get();
-
-            $role->syncPermissions($permission);
-
+    
+            $role->syncPermissions($validated['permissions']);
+    
             return response()->json([
-                'message' => 'Usuario Cadastrado com Sucesso',
-                'Permissoes do Usuario' => $role->permissions()->get(),
-            ]);
+                'success' => true,
+                'message' => 'Perfil cadastrado com sucesso',
+                'data' => [
+                    'role' => $role,
+                    'permissions' => $role->permissions
+                ]
+            ], 201);
+    
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Erro de validação',
+                'errors' => $e->errors()
+            ], 422);
+            
         } catch (\Exception $e) {
             return response()->json([
-                'message' => 'Erro ao cadastrar usuario',
-                'error' => $e->getMessage(),
-            ]);
+                'success' => false,
+                'message' => 'Erro ao cadastrar perfil',
+                'error' => $e->getMessage()
+            ], 500);
         }
-
     }
 
 
@@ -65,7 +77,7 @@ class RoleController extends Controller
     
             $role->update([
                 'name' => $validatedData['name'],
-                'guard_name' => 'sanctum',
+                'guard_name' => 'web',
             ]);
     
             $permissions = Permission::whereIn('id', $validatedData['permissions'])->get();
@@ -84,6 +96,13 @@ class RoleController extends Controller
         }
     }
     
+public function destroy($id)
+{
+    $role = Role::findOrFail($id);
+    $role->delete();
+
+    return response()->json(['message' => 'Perfil deletado com sucesso!']);
+}
     
     
 }
